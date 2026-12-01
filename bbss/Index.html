@@ -164,12 +164,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const pref=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{}};
 const fmt=n=>n>=1e9?(n/1e9).toFixed(1)+' GB':n>=1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
-const LV=['PLUS','PRO','SUPER','ULTIMATE'];
+const LV=['PLUS','PRO','SUPER','ULTIMATE'];const BUILD='3.2';
 const P={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',chars:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2.2.6 3.5 2.2 3.5 5.2"/>',media:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4.5 4 3.5 3-2.5 6 4.5"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',plus:'<path d="M12 5v14M5 12h14"/>',pen:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/>',back:'<path d="M15 6l-6 6 6 6"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',more:'<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',up:'<path d="M12 20V9M7.5 13.5L12 9l4.5 4.5M5 4h14"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13.5" r="3.3"/>',sort:'<path d="M7 5v14M3.5 15.5L7 19l3.5-3.5M17 19V5M13.5 8.5L17 5l3.5 3.5"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',ok:'<path d="M5 12l5 5 9-10"/>'};
 const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 const bk=()=>`<span class="flip">${ic('back')}</span>`;
-const I={ar:{chars:'الشخصيات',media:'الوسائط',set:'الإعدادات',n:'شخصية',ph:'صور',vd:'فيديو',all:'الكل',emptyT:'مخزنك فارغ',emptyD:'أنشئ أول شخصية بصورتها وقصتها ومعرضها.',create:'إنشاء شخصية',search:'بحث',noRes:'لا توجد نتائج',s_new:'الأحدث',s_name:'الاسم',s_lvl:'المستوى',viewG:'عرض البطاقات',viewL:'عرض القائمة',info:'معلومات',story:'القصة',desc:'الوصف',details:'التفاصيل',bio:'النبذة التعريفية',begin:'البداية',end:'النهاية',noText:'لا يوجد محتوى بعد. أضف التفاصيل من التعديل.',noMed:'لا توجد ملفات بعد',add:'إضافة',edit:'تعديل',del:'حذف الشخصية',dl:'تحميل',cancel:'إلغاء',ok:'تأكيد',save:'حفظ',newT:'شخصية جديدة',editT:'تعديل الشخصية',name:'الاسم',confDel:'سيتم حذف الشخصية وكل ملفاتها نهائياً. متابعة؟',confF:'حذف هذا الملف نهائياً؟',confW:'سيتم حذف كل الشخصيات والملفات من هذا الجهاز نهائياً. متابعة؟',nameReq:'الاسم مطلوب',saved:'تم الحفظ',full:'المساحة ممتلئة. احذف ملفات ثم أعد المحاولة.',err:'تعذّر الحفظ في التخزين المحلي',impOk:'تم الاستيراد بنجاح',impBad:'ملف النسخة غير صالح',exporting:'جارٍ تجهيز النسخة…',wiped:'تم حذف كل البيانات',appearance:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',data:'البيانات',exp:'تصدير نسخة كاملة',imp:'استيراد نسخة',expD:'ملف واحد بكل الشخصيات والصور والفيديوهات',impD:'تُدمج مع بياناتك الحالية',store:'التخزين',used:'مستخدم',wipe:'حذف كل البيانات',wipeD:'لا يمكن التراجع عن هذا الإجراء',about:'Character Vault 3.0 · بياناتك تبقى على جهازك فقط',uploading:'جارٍ الرفع',badType:'نوع الملف غير مدعوم',saving:'جارٍ الحفظ…',done:'اكتمل',importing:'جارٍ الاستيراد'},
-en:{chars:'Characters',media:'Media',set:'Settings',n:'characters',ph:'Photos',vd:'Videos',all:'All',emptyT:'Your vault is empty',emptyD:'Create your first character with its image, story and gallery.',create:'Create character',search:'Search',noRes:'No results',s_new:'Newest',s_name:'Name',s_lvl:'Level',viewG:'Card view',viewL:'List view',info:'Info',story:'Story',desc:'Description',details:'Details',bio:'Biography',begin:'Beginning',end:'Ending',noText:'No content yet. Add details from Edit.',noMed:'No files yet',add:'Add',edit:'Edit',del:'Delete character',dl:'Download',cancel:'Cancel',ok:'Confirm',save:'Save',newT:'New character',editT:'Edit character',name:'Name',confDel:'This character and all its files will be permanently deleted. Continue?',confF:'Delete this file permanently?',confW:'All characters and files on this device will be permanently deleted. Continue?',nameReq:'Name is required',saved:'Saved',full:'Storage is full. Delete some files and retry.',err:'Could not save to local storage',impOk:'Import complete',impBad:'Invalid backup file',exporting:'Preparing backup…',wiped:'All data deleted',appearance:'Appearance',auto:'Auto',light:'Light',dark:'Dark',data:'Data',exp:'Export full backup',imp:'Import backup',expD:'One file with every character, photo and video',impD:'Merges with your current data',store:'Storage',used:'used',wipe:'Delete all data',wipeD:'This cannot be undone',about:'Character Vault 3.0 · Your data never leaves this device',uploading:'Uploading',badType:'Unsupported file type',saving:'Saving…',done:'Done',importing:'Importing'}};
+const I={ar:{chars:'الشخصيات',media:'الوسائط',set:'الإعدادات',n:'شخصية',ph:'صور',vd:'فيديو',all:'الكل',emptyT:'مخزنك فارغ',emptyD:'أنشئ أول شخصية بصورتها وقصتها ومعرضها.',create:'إنشاء شخصية',search:'بحث',noRes:'لا توجد نتائج',s_new:'الأحدث',s_name:'الاسم',s_lvl:'المستوى',viewG:'عرض البطاقات',viewL:'عرض القائمة',info:'معلومات',story:'القصة',desc:'الوصف',details:'التفاصيل',bio:'النبذة التعريفية',begin:'البداية',end:'النهاية',noText:'لا يوجد محتوى بعد. أضف التفاصيل من التعديل.',noMed:'لا توجد ملفات بعد',add:'إضافة',edit:'تعديل',del:'حذف الشخصية',dl:'تحميل',cancel:'إلغاء',ok:'تأكيد',save:'حفظ',newT:'شخصية جديدة',editT:'تعديل الشخصية',name:'الاسم',confDel:'سيتم حذف الشخصية وكل ملفاتها نهائياً. متابعة؟',confF:'حذف هذا الملف نهائياً؟',confW:'سيتم حذف كل الشخصيات والملفات من هذا الجهاز نهائياً. متابعة؟',nameReq:'الاسم مطلوب',saved:'تم الحفظ',full:'المساحة ممتلئة. احذف ملفات ثم أعد المحاولة.',err:'تعذّر الحفظ في التخزين المحلي',impOk:'تم الاستيراد بنجاح',impBad:'ملف النسخة غير صالح',exporting:'جارٍ تجهيز النسخة…',wiped:'تم حذف كل البيانات',appearance:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',data:'البيانات',exp:'تصدير نسخة كاملة',imp:'استيراد نسخة',expD:'ملف واحد بكل الشخصيات والصور والفيديوهات',impD:'تُدمج مع بياناتك الحالية',store:'التخزين',used:'مستخدم',wipe:'حذف كل البيانات',wipeD:'لا يمكن التراجع عن هذا الإجراء',about:'Character Vault 3.0 · بياناتك تبقى على جهازك فقط',uploading:'جارٍ الرفع',badType:'نوع الملف غير مدعوم',diag:'فحص التخزين',diagD:'اختبار سريع لمعرفة سبب فشل الحفظ',saving:'جارٍ الحفظ…',done:'اكتمل',importing:'جارٍ الاستيراد'},
+en:{chars:'Characters',media:'Media',set:'Settings',n:'characters',ph:'Photos',vd:'Videos',all:'All',emptyT:'Your vault is empty',emptyD:'Create your first character with its image, story and gallery.',create:'Create character',search:'Search',noRes:'No results',s_new:'Newest',s_name:'Name',s_lvl:'Level',viewG:'Card view',viewL:'List view',info:'Info',story:'Story',desc:'Description',details:'Details',bio:'Biography',begin:'Beginning',end:'Ending',noText:'No content yet. Add details from Edit.',noMed:'No files yet',add:'Add',edit:'Edit',del:'Delete character',dl:'Download',cancel:'Cancel',ok:'Confirm',save:'Save',newT:'New character',editT:'Edit character',name:'Name',confDel:'This character and all its files will be permanently deleted. Continue?',confF:'Delete this file permanently?',confW:'All characters and files on this device will be permanently deleted. Continue?',nameReq:'Name is required',saved:'Saved',full:'Storage is full. Delete some files and retry.',err:'Could not save to local storage',impOk:'Import complete',impBad:'Invalid backup file',exporting:'Preparing backup…',wiped:'All data deleted',appearance:'Appearance',auto:'Auto',light:'Light',dark:'Dark',data:'Data',exp:'Export full backup',imp:'Import backup',expD:'One file with every character, photo and video',impD:'Merges with your current data',store:'Storage',used:'used',wipe:'Delete all data',wipeD:'This cannot be undone',about:'Character Vault 3.0 · Your data never leaves this device',uploading:'Uploading',badType:'Unsupported file type',diag:'Storage test',diagD:'Quick test to find why saving fails',saving:'Saving…',done:'Done',importing:'Importing'}};
 let lang=pref('lang')||'ar';const t=k=>I[lang][k]??k;
 
 /* ===== 2. STATE + INDEXEDDB ===== */
@@ -181,8 +181,19 @@ const write=(n,fn)=>new Promise((s,j)=>{const tx=DBH.transaction(n,'readwrite');
 const put=(n,v)=>write(n,tx=>tx.objectStore(n).put(v));
 const openDB=()=>new Promise((s,j)=>{const r=indexedDB.open('CharacterVault',1);r.onupgradeneeded=()=>{r.result.createObjectStore('chars',{keyPath:'id'});r.result.createObjectStore('files',{keyPath:'id'}).createIndex('charId','charId')};r.onsuccess=()=>{DBH=r.result;s()};r.onerror=()=>j(r.error)});
 const fail=e=>{if(e&&e.name==='QuotaExceededError')return toast(t('full'));
- const r=`${e&&e.name||'Error'}: ${e&&e.message||e}\n${location.protocol}//  idb:${!!window.indexedDB}\n${navigator.userAgent.slice(0,90)}`;
+ const r=`${e&&e.name||'Error'}: ${e&&e.message||e}\nbuild ${BUILD} ${location.protocol}//  idb:${!!window.indexedDB}\n${navigator.userAgent.slice(0,90)}`;
  const sh=modal(`<div class="al"><p>${t('err')}</p><pre style="user-select:text;text-align:start;white-space:pre-wrap;font-size:.78rem;background:var(--fill);padding:10px;border-radius:10px;margin-bottom:16px;direction:ltr">${esc(r)}</pre><div class="ab"><button class="pri" data-v="1">${t('ok')}</button></div></div>`,'alert');sh.onclick=x=>{if(x.target.closest('[data-v]'))closeModal()}};
+function report(txt){const sh=modal(`<div class="al"><pre style="user-select:text;text-align:start;white-space:pre-wrap;font-size:.82rem;background:var(--fill);padding:10px;border-radius:10px;margin-bottom:16px;direction:ltr">${esc(txt)}</pre><div class="ab"><button class="pri" data-v="1">${t('ok')}</button></div></div>`,'alert');sh.onclick=x=>{if(x.target.closest('[data-v]'))closeModal()}}
+async function diag(){
+ const out=['build '+BUILD],del=()=>write('files',tx=>tx.objectStore('files').delete('__t')).catch(()=>{});
+ const tw=async(n,mk)=>{try{await put('files',{id:'__t',charId:'__t',kind:'image',name:'t',type:'x/y',added:0,blob:await mk()});out.push(n+': OK')}catch(e){out.push(n+': '+(e&&e.name||e)+' '+(e&&e.message||''))}await del()};
+ toast('…');
+ await tw('10KB',()=>new Blob([new Uint8Array(1e4)]));
+ await tw('1MB',()=>new Blob([new Uint8Array(1<<20)]));
+ await tw('20MB',()=>mat(new Blob([new Uint8Array(20<<20)]),'video/mp4'));
+ try{const e=await navigator.storage.estimate();out.push(fmt(e.usage)+' / '+fmt(e.quota))}catch(_){}
+ report(out.join('\n'));
+}
 const putFile=async rec=>{try{await put('files',rec)}catch(er){if(er&&er.name==='QuotaExceededError')throw er;try{const {blob,...r}=rec;await put('files',{...r,buf:await blob.arrayBuffer()})}catch(e2){throw er}}};
 const putChar=async o=>{try{await put('chars',o)}catch(er){if(!o.main||(er&&er.name==='QuotaExceededError'))throw er;try{await put('chars',{...o,main:{name:o.main.name,type:o.main.type,buf:await o.main.blob.arrayBuffer()}})}catch(e2){throw er}}};
 const char=id=>S.chars.find(c=>c.id===id);
@@ -227,13 +238,14 @@ async function readProg(f,cb){
  const r=f.stream().getReader();
  for(;;){if(UP.cancel){r.cancel();return}const {done,value}=await r.read();if(done)break;cb(value.length)}
 }
+async function mat(b,type,cb,stop){const parts=[],N=4<<20;for(let o=0;o<b.size;o+=N){if(stop&&stop())return null;parts.push(new Blob([await b.slice(o,o+N).arrayBuffer()]));if(cb)cb(Math.min(N,b.size-o))}return new Blob(parts,{type:type||b.type})}
 async function upload(items){
  const total=items.reduce((s,x)=>s+x.f.size,0)||1;let done=0;UP.cancel=false;UP.key='';$('#up').classList.add('on');
  try{
   for(let i=0;i<items.length&&!UP.cancel;i++){
    const {f,rec}=items[i],lab=items.length>1?`${i+1} / ${items.length}`:'';let cur=0;
    upDraw(done/total,lab,f.name,`${fmt(done)} / ${fmt(total)}`);
-   try{await readProg(f,l=>{cur+=l;upDraw((done+cur)/total,lab,f.name,`${fmt(done+cur)} / ${fmt(total)}`)})}catch(_){}
+   const bl=await mat(f,rec.type,l=>{cur+=l;upDraw((done+cur)/total,lab,f.name,`${fmt(done+cur)} / ${fmt(total)}`)},()=>UP.cancel);if(!bl)break;rec.blob=bl;
    if(UP.cancel)break;
    upDraw((done+f.size)/total,lab,f.name,t('saving'));
    await putFile(rec);done+=f.size;
@@ -278,9 +290,9 @@ function renderMedia(){
 }
 function renderSet(){
  $('#v-set').innerHTML=`<div class="tb"><div class="tbr"><button data-go="chars">${bk()}</button><b class="tt">${t('set')}</b></div></div>
- <div class="sp"><div class="av">CV</div><div><b>Character Vault</b><small>${S.chars.length} ${t('n')} · ${S.files.length} ${t('media')}</small></div></div>
+ <div class="sp"><div class="av">CV</div><div><b>Character Vault</b><small>${S.chars.length} ${t('n')} · ${S.files.length} ${t('media')} · v${BUILD}</small></div></div>
  <div class="sc"><div class="sh2">${t('appearance')}</div><div class="tx">${seg('th',[['auto',t('auto')],['light',t('light')],['dark',t('dark')]],S.th)}</div><div class="tx">${seg('lg',[['ar','العربية'],['en','English']],lang)}</div></div>
- <div class="sc"><div class="sh2">${t('data')}</div><div class="it" data-s="exp">${ic('up')}<div class="fx"><b>${t('exp')}</b><small>${t('expD')}</small></div></div><div class="it" data-s="imp">${ic('dl')}<div class="fx"><b>${t('imp')}</b><small>${t('impD')}</small></div></div></div>
+ <div class="sc"><div class="sh2">${t('data')}</div><div class="it" data-s="exp">${ic('up')}<div class="fx"><b>${t('exp')}</b><small>${t('expD')}</small></div></div><div class="it" data-s="imp">${ic('dl')}<div class="fx"><b>${t('imp')}</b><small>${t('impD')}</small></div></div><div class="it" data-s="diag">${ic('set')}<div class="fx"><b>${t('diag')}</b><small>${t('diagD')}</small></div></div></div>
  <div class="sc"><div class="sh2">${t('store')}</div><div class="tx"><div class="bar2"><i id="ub"></i></div><small id="us">…</small></div></div>
  <div class="sc"><div class="it red" data-s="wipe">${ic('trash')}<div class="fx"><b>${t('wipe')}</b><small>${t('wipeD')}</small></div></div></div>
  <p class="tx" style="text-align:center"><small>${t('about')}</small></p>`;
@@ -381,8 +393,7 @@ function editor(c){
   if(!name){toast(t('nameReq'));return}
   const o={...(c||{id:uid(),created:Date.now()})};
   ['level','desc','details','bio','begin','end'].forEach(k=>o[k]=fd.get(k));o.name=name;
-  if(mf)o.main={name:mf.name,type:mf.type,blob:mf};
-  try{await putChar(o)}catch(er){return fail(er)}
+  try{if(mf)o.main={name:mf.name,type:mf.type,blob:await mat(mf,mf.type||'image/jpeg')};await putChar(o)}catch(er){return fail(er)}
   if(mf)drop('m'+o.id);
   closeModal();await refresh();toast(t('saved'));
  };
@@ -409,7 +420,7 @@ async function importAll(file){
  for(const c of h.chars)if(c.main){c.main.blob=file.slice(o,o+c.main.size,c.main.type);o+=c.main.size}
  for(const f of h.files){f.blob=file.slice(o,o+f.size,f.type);o+=f.size;delete f.size}
  const all=[...h.chars.map(c=>['chars',c]),...h.files.map(f=>['files',f])];UP.cancel=false;UP.key='';$('#up').classList.add('on');
- try{for(let i=0;i<all.length;i++){upDraw(i/all.length,`${i+1} / ${all.length}`,t('importing'),'');await put(all[i][0],all[i][1])}}
+ try{for(let i=0;i<all.length;i++){upDraw(i/all.length,`${i+1} / ${all.length}`,t('importing'),'');const [st,r]=all[i];if(st==='chars'){if(r.main)r.main.blob=await mat(r.main.blob,r.main.type);await putChar(r)}else{r.blob=await mat(r.blob,r.type);await putFile(r)}}}
  finally{upDraw(1,'','',`${all.length}`,1);setTimeout(()=>$('#up').classList.remove('on'),700)}
 }
 $('#fImp').onchange=async e=>{
@@ -431,7 +442,7 @@ document.addEventListener('click',async e=>{
  if(d.m){openVw(S.files.filter(f=>f.kind===S.mk),d.m);return}
  if(d.sg){const v=e.target.closest('button').dataset.v;if(d.sg==='th'){S.th=v;pref('theme',v)}else{lang=v;pref('lang',v)}applyTheme();renderAll();return}
  if(d.s){
-  if(d.s==='exp')exportAll();else if(d.s==='imp')$('#fImp').click();
+  if(d.s==='diag')diag();else if(d.s==='exp')exportAll();else if(d.s==='imp')$('#fImp').click();
   else if(await ask(t('confW'))){try{await write(['chars','files'],tx=>{tx.objectStore('chars').clear();tx.objectStore('files').clear()});FU.forEach(u=>URL.revokeObjectURL(u));FU.clear();await refresh();toast(t('wiped'))}catch(er){fail(er)}}
   return;
  }
