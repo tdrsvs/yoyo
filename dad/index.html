@@ -117,14 +117,14 @@ const DAD_PHOTO = "https://basepic.com/9b7esYfE/IMG-20261020-WA0003-1.jpg";
 
 // صور الأخوان والعائلة (للخلفية) — عدد مفتوح، طول أو مربعة عادي
 const FAMILY_PHOTOS = [
-  "https://basepic.com/ABUCJiGT/IMG-20261206-WA0007.jpg",
+  "https://basepic.com/w6LmMhvs/1796210273690.jpg",
   "https://basepic.com/Tj4zWMCa/IMG-20261206-WA0010.jpg",
   "https://basepic.com/PXnbw3dM/IMG-20261206-WA0012.jpg",
   "https://basepic.com/RvLPshmt/IMG-20261206-WA0004.jpg",
-  "https://basepic.com/xuM8YZPh/IMG-20261206-WA0006.jpg",
-  "https://basepic.com/w6LmMhvs/1796210273690.jpg",
-  "https://basepic.com/DD4sGD9s/IMG-20261206-WA0005.jpg",
   "https://basepic.com/AJrmztfG/IMG-20261206-WA0008.jpg",
+  "https://basepic.com/ABUCJiGT/IMG-20261206-WA0007.jpg",
+  "https://basepic.com/DD4sGD9s/IMG-20261206-WA0005.jpg",
+  "https://basepic.com/xuM8YZPh/IMG-20261206-WA0006.jpg",
 ];
 
 // صور مميزة: تطلع بعمودين مختلفين (حضور أكبر) بدون ما تكبر أو تغطي على غيرها
@@ -135,7 +135,7 @@ const FEATURED_PHOTOS = [
 // الصوت: يتكرر باستمرار بدون أي أيقونة
 const MUSIC = "https://basepic.com/Vs3gX8Gm/lv_7449003312621358389_20261206004051.mp3";
 
-const SPEED = 1;   // سرعة حركة الخلفية (1 = عادي، 0.5 = أبطأ، 2 = أسرع)
+const SPEED = 1.4;  // سرعة حركة الخلفية (1 = عادي، 0.5 = أبطأ، 2 = أسرع)
 /* ===================================================== */
 
 document.getElementById("title").textContent = TITLE;
@@ -194,7 +194,7 @@ async function buildBackground(){
   ncols = Math.max(1, Math.min(ncols, Math.max(3, Math.ceil(pool.length / 2)), pool.length));
 
   const lists = Array.from({length: ncols}, () => []);
-  shuffle(pool.slice()).forEach((u, i) => lists[i % ncols].push(u));
+  pool.slice().forEach((u, i) => lists[i % ncols].push(u)); // الترتيب ثابت حسب القائمة
   // الصور المميزة: نسخة إضافية بعمود بعيد عن الأصلي
   if(ncols > 1) FEATURED_PHOTOS.forEach(u => {
     const at = lists.findIndex(l => l.includes(u));
