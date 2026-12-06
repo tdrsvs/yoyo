@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيد ميلاد سعيد حبيبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#d4af37;--gold-l:#f7e7a1;--gold-d:#8a6d1a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#000}
+  body{font-family:"Amiri","Traditional Arabic","Noto Naskh Arabic",Georgia,serif;color:var(--gold-l)}
+
+  /* ===== الخلفية: صور الأخوان تتحرك ببطء ===== */
+  #bg{
+    position:fixed;inset:-3vh -1vw;display:flex;gap:var(--gap,1.1vw);
+    opacity:0;transition:opacity 2s ease;
+  }
+  #bg.ready{opacity:1}
+  .col{flex:1;min-width:0;overflow:visible}
+  .track{will-change:transform}
+  .half{display:flow-root}
+  .half img{
+    display:block;width:100%;height:auto;margin-bottom:var(--gap,1.1vw);
+    border-radius:.7vh;object-fit:cover;background:#222;
+  }
+
+  /* الطبقة السوداء الشفافة فوق الصور */
+  #shade{
+    position:fixed;inset:0;z-index:2;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.72) 100%);
+  }
+
+  #dust{position:fixed;inset:0;z-index:3;pointer-events:none}
+
+  /* ===== الواجهة الأمامية ===== */
+  .stage{
+    position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2.2vh;padding:2vh 3vw;
+  }
+  h1{
+    font-family:"Reem Kufi","Amiri",serif;font-weight:700;line-height:1.2;
+    font-size:clamp(34px,8.4vh,116px);
+    background:linear-gradient(180deg,var(--gold-l) 0%,var(--gold) 55%,var(--gold-d) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 14px rgba(0,0,0,.85));
+    animation:down 1.5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .frame{
+    position:relative;overflow:hidden;border-radius:6px;padding:.9vh;
+    background:linear-gradient(135deg,var(--gold-l),var(--gold) 35%,var(--gold-d) 70%,var(--gold-l));
+    box-shadow:0 0 0 .5vh rgba(0,0,0,.55),0 0 80px 12px rgba(212,175,55,.35),0 24px 60px rgba(0,0,0,.8);
+    animation:zoom 1.7s cubic-bezier(.2,.8,.2,1) .3s both, breathe 7s ease-in-out 2s infinite;
+  }
+  .frame img{
+    display:block;max-height:58vh;max-width:46vw;width:auto;height:auto;
+    border:.4vh solid rgba(0,0,0,.9);border-radius:3px;
+  }
+  .frame::after{ /* لمعة تمر على الإطار */
+    content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+    transform:skewX(-18deg);animation:sweep 7s ease-in-out 3s infinite;
+  }
+  .bottom{text-align:center;animation:up 1.5s cubic-bezier(.2,.8,.2,1) .9s both}
+  .orn{display:flex;align-items:center;justify-content:center;gap:1.2vw;color:var(--gold);margin-bottom:.8vh}
+  .orn i{display:block;height:1px;width:12vw;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .orn b{font-weight:400;font-size:clamp(14px,2.4vh,30px)}
+  .cap{
+    font-size:clamp(24px,5.4vh,74px);font-weight:700;color:var(--gold-l);
+    text-shadow:0 3px 16px rgba(0,0,0,.9);line-height:1.3;
+  }
+
+  @keyframes down{from{opacity:0;transform:translateY(-6vh)}to{opacity:1;transform:none}}
+  @keyframes up{from{opacity:0;transform:translateY(6vh)}to{opacity:1;transform:none}}
+  @keyframes zoom{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+  @keyframes sweep{0%{left:-40%}35%,100%{left:140%}}
+  #hint{position:fixed;bottom:1.5vh;left:1.5vw;z-index:9;font:12px sans-serif;opacity:.4;color:#fff}
+
+  @media (max-aspect-ratio:1/1){
+    .frame img{max-width:80vw;max-height:48vh}
+  }
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+<div id="shade"></div>
+<canvas id="dust"></canvas>
+
+<div class="stage">
+  <h1 id="title">كل عام وانت بخير </h1>
+  <div class="frame"><img id="dadImg" alt=""></div>
+  <div class="bottom">
+    <div class="orn"><i></i><b>❖</b><i></i></div>
+    <div class="cap" id="cap">خيمتنا .. الله يحفظك</div>
+  </div>
+</div>
+<div id="hint">  </div>
+
+<script>
+/* =====================================================
+   ✏️ عدّل هنا فقط
+   ===================================================== */
+const TITLE   = "عيد ميلاد سعيد حبيبي";
+const CAPTION = "خيمتنا .. الله يحفظك";
+
+// صورة الأب (الواضحة بالنص). اذا تركتها فارغة تطلع صورة تجريبية
+const DAD_PHOTO = "https://basepic.com/9b7esYfE/IMG-20261020-WA0003-1.jpg";
+
+// صور الأخوان والعائلة (للخلفية) — عدد مفتوح، طول أو مربعة عادي
+const FAMILY_PHOTOS = [
+  "https://basepic.com/Bg7WGiqF/IMG-20261206-WA0009.jpg",
+  "https://basepic.com/YhcZrSff/IMG-20261206-WA0008.jpg",
+  "https://basepic.com/u4zEiYxY/IMG-20261206-WA0007.jpg",
+  "https://basepic.com/gpJHWrhz/IMG-20261206-WA0006.jpg",
+  "https://basepic.com/efXPkB8X/IMG-20261206-WA0004.jpg",
+  "https://basepic.com/sE7us54e/1796210273690.jpg",
+  "https://basepic.com/NgwuFnzv/IMG-20261206-WA0005.jpg",
+  "https://basepic.com/Sg5ZZNxM/IMG-20261206-WA0010.jpg",
+];
+
+// صور مميزة: تطلع بعمودين مختلفين (حضور أكبر) بدون ما تكبر أو تغطي على غيرها
+const FEATURED_PHOTOS = [
+  "https://basepic.com/Sg5ZZNxM/IMG-20261206-WA0010.jpg",
+];
+
+const SPEED = 1;   // سرعة حركة الخلفية (1 = عادي، 0.5 = أبطأ، 2 = أسرع)
+/* ===================================================== */
+
+document.getElementById("title").textContent = TITLE;
+document.getElementById("cap").textContent = CAPTION;
+
+/* ---------- صور تجريبية بأحجام مختلفة (طول / مربعة) ---------- */
+const RATIOS = [[3,4],[1,1],[2,3],[4,5],[1,1],[3,4],[2,3],[1,1],[4,5],[3,4],[1,1],[2,3],[4,5],[1,1],[3,4],[2,3],[1,1],[4,5]];
+function placeholder(i, w, h){
+  const hue = [350,25,200,160,280,45,10,215,320,100,185,260][i % 12];
+  if(!w){ w = 3; h = 4; }
+  const W = 600, H = Math.round(600 * h / w);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="hsl(${hue},38%,42%)"/><stop offset="1" stop-color="hsl(${hue},42%,20%)"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#g)"/>
+  <circle cx="${W/2}" cy="${H*0.38}" r="${W*0.14}" fill="rgba(255,240,200,.4)"/>
+  <path d="M${W*0.14} ${H} Q${W/2} ${H*0.52} ${W*0.86} ${H} Z" fill="rgba(255,240,200,.4)"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+/* ---------- صورة الأب ---------- */
+const dadImg = document.getElementById("dadImg");
+dadImg.referrerPolicy = "no-referrer";
+dadImg.onerror = () => { dadImg.onerror = null; dadImg.src = placeholder(0, 4, 5); };
+dadImg.src = DAD_PHOTO || placeholder(0, 4, 5);
+
+/* ---------- الخلفية ---------- */
+const pool = FAMILY_PHOTOS.length
+  ? FAMILY_PHOTOS.slice()
+  : RATIOS.map((r, i) => placeholder(i + 1, r[0], r[1]));
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function mkImg(url, waits, idx){
+  const img = document.createElement("img");
+  img.alt = ""; img.draggable = false; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+  waits.push(new Promise(res => {
+    const done = () => {
+      if(img.naturalWidth) img.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+      res();
+    };
+    img.onload = done;
+    img.onerror = () => { img.onerror = null; img.onload = done; img.src = placeholder(idx + 3, 3, 4); };
+    setTimeout(res, 8000);
+  }));
+  img.src = url;
+  return img;
+}
+
+async function buildBackground(){
+  const bg = document.getElementById("bg");
+  // عدد الأعمدة حسب حجم الشاشة (على تلفزيون 16:9 يطلع تقريبا 6)
+  let ncols = Math.round(innerWidth / (innerHeight * 0.30));
+  ncols = Math.max(2, Math.min(8, ncols));
+  ncols = Math.max(1, Math.min(ncols, Math.max(3, Math.ceil(pool.length / 2)), pool.length));
+
+  const lists = Array.from({length: ncols}, () => []);
+  shuffle(pool.slice()).forEach((u, i) => lists[i % ncols].push(u));
+  // الصور المميزة: نسخة إضافية بعمود بعيد عن الأصلي
+  if(ncols > 1) FEATURED_PHOTOS.forEach(u => {
+    const at = lists.findIndex(l => l.includes(u));
+    if(at < 0) return;
+    const other = (at + Math.ceil(ncols / 2)) % ncols;
+    lists[other].splice(Math.floor(lists[other].length / 2), 0, u);
+  });
+
+  const waits = [], cols = [];
+  lists.forEach((list, c) => {
+    const col = document.createElement("div"); col.className = "col";
+    const track = document.createElement("div"); track.className = "track";
+    const half = document.createElement("div"); half.className = "half";
+    list.forEach((u, k) => half.appendChild(mkImg(u, waits, c * 7 + k)));
+    track.appendChild(half); col.appendChild(track); bg.appendChild(col);
+    cols.push({track, half, c});
+  });
+  await Promise.all(waits);
+
+  cols.forEach(({track, half, c}) => {
+    // نكرر الصور اذا العمود أقصر من الشاشة
+    const items = Array.from(half.children);
+    let guard = 0;
+    while(half.offsetHeight < innerHeight * 1.4 && half.offsetHeight > 0 && guard++ < 30){
+      items.forEach(it => half.appendChild(it.cloneNode()));
+    }
+    const dist = half.offsetHeight;
+    track.appendChild(half.cloneNode(true)); // نسخة ثانية للحركة المتصلة
+    const speed = Math.max(14, innerHeight * 0.026) * SPEED * (0.85 + (c % 3) * 0.15); // px/s
+    const up = c % 2 === 0;
+    track.animate(
+      [{transform: up ? "translateY(0)" : `translateY(-${dist}px)`},
+       {transform: up ? `translateY(-${dist}px)` : "translateY(0)"}],
+      {duration: dist / speed * 1000, iterations: Infinity, easing: "linear", iterationStart: Math.random()}
+    );
+  });
+  bg.classList.add("ready");
+}
+buildBackground();
+addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(() => location.reload(), 600); });
+
+/* ---------- غبار ذهبي ناعم ---------- */
+const cv = document.getElementById("dust"), cx = cv.getContext("2d");
+function resize(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", resize); resize();
+const dust = Array.from({length: 60}, () => ({
+  x: Math.random()*cv.width, y: Math.random()*cv.height,
+  r: .7+Math.random()*2, vy: -(.2+Math.random()*.5), vx: -.15+Math.random()*.3,
+  t: Math.random()*6, s: .01+Math.random()*.03
+}));
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(const p of dust){
+    p.y += p.vy; p.x += p.vx; p.t += p.s;
+    if(p.y < -10){ p.y = cv.height + 10; p.x = Math.random()*cv.width; }
+    cx.globalAlpha = .2 + .6*Math.abs(Math.sin(p.t));
+    cx.fillStyle = "#f7e7a1";
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+
+addEventListener("keydown", e => {
+  if(e.key.toLowerCase() === "f"){
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  }
+});
+setTimeout(() => document.getElementById("hint").style.display = "none", 8000);
+</script>
+</body>
+</html>
