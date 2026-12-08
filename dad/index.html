@@ -1,283 +1,126 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عيد ميلاد سعيد حبيبي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><title>CLASSIFIED SYSTEM</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-  :root{--gold:#d4af37;--gold-l:#f7e7a1;--gold-d:#8a6d1a}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;overflow:hidden;background:#000}
-  body{font-family:"Amiri","Traditional Arabic","Noto Naskh Arabic",Georgia,serif;color:var(--gold-l)}
-
-  /* ===== الخلفية: صور الأخوان تتحرك ببطء ===== */
-  #bg{
-    position:fixed;inset:-3vh -1vw;display:flex;gap:var(--gap,1.1vw);
-    opacity:0;transition:opacity 2s ease;
-  }
-  #bg.ready{opacity:1}
-  .col{flex:1;min-width:0;overflow:visible}
-  .track{will-change:transform}
-  .half{display:flow-root}
-  .half img{
-    display:block;width:100%;height:auto;margin-bottom:var(--gap,1.1vw);
-    border-radius:.7vh;object-fit:cover;background:#222;
-  }
-
-  /* الطبقة السوداء الشفافة فوق الصور */
-  #shade{
-    position:fixed;inset:0;z-index:2;pointer-events:none;
-    background:
-      radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.72) 100%);
-  }
-
-  #dust{position:fixed;inset:0;z-index:3;pointer-events:none}
-
-  /* ===== الواجهة الأمامية ===== */
-  .stage{
-    position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:2.2vh;padding:2vh 3vw;
-  }
-  h1{
-    font-family:"Reem Kufi","Amiri",serif;font-weight:700;line-height:1.2;
-    font-size:clamp(34px,8.4vh,116px);
-    background:linear-gradient(180deg,var(--gold-l) 0%,var(--gold) 55%,var(--gold-d) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 3px 14px rgba(0,0,0,.85));
-    animation:down 1.5s cubic-bezier(.2,.8,.2,1) both;
-  }
-  .frame{
-    position:relative;overflow:hidden;border-radius:6px;padding:.9vh;
-    background:linear-gradient(135deg,var(--gold-l),var(--gold) 35%,var(--gold-d) 70%,var(--gold-l));
-    box-shadow:0 0 0 .5vh rgba(0,0,0,.55),0 0 80px 12px rgba(212,175,55,.35),0 24px 60px rgba(0,0,0,.8);
-    animation:zoom 1.7s cubic-bezier(.2,.8,.2,1) .3s both, breathe 7s ease-in-out 2s infinite;
-  }
-  .frame img{
-    display:block;max-height:54vh;max-width:46vw;width:auto;height:auto;
-    border:.4vh solid rgba(0,0,0,.9);border-radius:3px;
-  }
-  .frame::after{ /* لمعة تمر على الإطار */
-    content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
-    transform:skewX(-18deg);animation:sweep 7s ease-in-out 3s infinite;
-  }
-  .bottom{text-align:center;animation:up 1.5s cubic-bezier(.2,.8,.2,1) .9s both}
-  .orn{display:flex;align-items:center;justify-content:center;gap:1.2vw;color:var(--gold);margin-bottom:.8vh}
-  .orn i{display:block;height:1px;width:12vw;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .orn b{font-weight:400;font-size:clamp(14px,2.4vh,30px)}
-  .cap{
-    font-size:clamp(24px,5.4vh,74px);font-weight:700;color:var(--gold-l);
-    text-shadow:0 3px 16px rgba(0,0,0,.9);line-height:1.3;
-  }
-
-  @keyframes down{from{opacity:0;transform:translateY(-6vh)}to{opacity:1;transform:none}}
-  @keyframes up{from{opacity:0;transform:translateY(6vh)}to{opacity:1;transform:none}}
-  @keyframes zoom{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
-  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
-  @keyframes sweep{0%{left:-40%}35%,100%{left:140%}}
-  .cap2{
-    font-size:clamp(18px,3.8vh,52px);font-weight:400;color:var(--gold);
-    text-shadow:0 3px 14px rgba(0,0,0,.9);line-height:1.3;margin-top:.4vh;
-  }
-
-  @media (max-aspect-ratio:1/1){
-    .frame img{max-width:80vw;max-height:48vh}
-  }
-</style>
-</head>
-<body>
-
-<div id="bg"></div>
-<div id="shade"></div>
-<canvas id="dust"></canvas>
-
-<div class="stage">
-  <h1 id="title">عيد ميلاد سعيد حبيبي</h1>
-  <div class="frame"><img id="dadImg" alt=""></div>
-  <div class="bottom">
-    <div class="orn"><i></i><b>❖</b><i></i></div>
-    <div class="cap" id="cap">كل عام وانت بخير</div>
-    <div class="cap2" id="cap2">خيمتنا .. الله يحفظك</div>
-  </div>
-</div>
-<audio id="music" loop preload="auto" style="display:none"></audio>
-
+@property --c{syntax:'<color>';inherits:true;initial-value:#39ff88}
+:root{--g:#39ff88;--b:#2fa8ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden;font:22px 'Courier New',monospace;color:var(--g)}
+#st{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;transition:opacity .9s;text-align:center}
+.s.on{display:flex}.s.v{opacity:1}
+.ar{font-family:Tahoma,sans-serif;direction:rtl}
+.big{font-size:60px;text-shadow:0 0 22px var(--g)}
+.h{opacity:0;transition:opacity 1.4s}.h.v{opacity:1}
+input{background:#000;border:0;border-bottom:2px solid var(--g);color:var(--g);font:44px 'Courier New';text-align:center;width:560px;outline:0;letter-spacing:10px;padding:8px}
+#crt{position:absolute;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 240px #000c;animation:fl 4s infinite}
+@keyframes fl{50%{opacity:.86}}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity 2s}
+#hud>*{position:absolute;font-size:16px;color:#4d8a68}
+#fic{left:24px;bottom:16px;letter-spacing:4px}#clk{right:24px;top:14px;text-align:right}#ctl{right:24px;bottom:12px;pointer-events:auto}
+button{background:#04120b;border:1px solid #1c6b45;color:var(--g);font:inherit;padding:8px 18px;cursor:pointer}button:hover{background:#0c3a24}
+#fpw{--c:#39ff88;width:130px;height:130px;color:var(--c);filter:drop-shadow(0 0 6px var(--c));transition:--c 3s linear}
+#fpw.bl{animation:bk .9s 2}@keyframes bk{50%{opacity:.1}}
+#fpw.ok{filter:drop-shadow(0 0 18px var(--c))}
+.fl{animation:fw 2.2s linear infinite}@keyframes fw{to{stroke-dashoffset:-60}}
+.sc{animation:sw 1.6s ease-in-out infinite alternate}@keyframes sw{from{transform:translateY(0)}to{transform:translateY(100px)}}
+.row{display:flex;align-items:center;gap:24px;font-size:22px;margin:11px 0}.row span{width:420px;text-align:left}.row em{flex:1;height:14px;border:1px solid #1c6b45}.row u{display:block;height:100%;width:0;background:var(--g);box-shadow:0 0 10px var(--g)}.row b{width:70px}
+#hx{font-size:15px;color:#1d7a4c;white-space:pre;text-align:left;line-height:1.35;width:700px;height:640px;overflow:hidden}
+.card{width:1100px;border:1px solid #1c6b45;background:#04100a;padding:34px 44px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;box-shadow:0 0 40px #0a3a2255}
+.card i{display:block;font-style:normal;color:#4d8a68;font-size:16px}.card b{font-size:26px;font-weight:400}
+#db{flex-direction:row;align-items:stretch;justify-content:flex-start;gap:0;padding:56px 0 46px;text-align:left}
+#nv{width:340px;border-right:1px solid #123d29;padding:0 14px;display:flex;flex-direction:column;gap:4px}
+#nv div{padding:13px 18px;border-left:3px solid transparent;color:#5f8f77;cursor:pointer;font-size:19px}
+#nv div.a{color:var(--g);border-color:var(--g);background:#0a2216}
+#pg{flex:1;padding:0 34px;overflow:auto;animation:in .6s}@keyframes in{from{opacity:0}}
+#pg h1{font-size:30px;font-weight:400;color:var(--b);margin-bottom:16px;letter-spacing:3px}
+.pn{border:1px solid #14402b;background:#050f0a;padding:16px 20px;margin-bottom:18px}.pn h3{font-size:18px;font-weight:400;color:var(--b);margin-bottom:8px;letter-spacing:2px}
+.g{display:grid;gap:18px}.k{border:1px solid #14402b;padding:12px 16px;background:#050f0a}.k i{font-style:normal;color:#4d8a68;font-size:15px;display:block}.k b{font-size:28px;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{padding:7px 9px;border-bottom:1px solid #0f2a1c;text-align:left;vertical-align:top}th{color:var(--b);font-weight:400;position:sticky;top:0;background:#050f0a}tr.c{cursor:pointer}tr.c:hover{background:#0a2216}
+small{color:#7fb596;font-size:15px}svg text{fill:#6f9a82;font-size:13px}svg .vl{fill:#39ff88;font-size:12px}
+#md{position:absolute;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center}#md.on{display:flex}
+.tl{border-left:2px solid #1c6b45;padding:4px 0 14px 22px;position:relative}.tl:before{content:'';position:absolute;left:-7px;top:9px;width:12px;height:12px;background:var(--g);border-radius:50%;box-shadow:0 0 8px var(--g)}
+.mb{height:16px;border:1px solid #1c6b45;margin:4px 0 14px}.mb u{display:block;height:100%;background:var(--b);transition:width .8s}
+</style></head><body><div id="st">
+<div class="s" id="s1"><div class="big ar h" id="t1">مرحباً بك في منظومة الوصول الخاصة</div><div class="ar h" id="t2" style="font-size:34px;color:#7fd3a4">يرجى إدخال رمز الوصول للمتابعة</div><input class="h" id="code" inputmode="numeric" autocomplete="off" maxlength="12"></div>
+<div class="s" id="s2"><div id="fpw"><svg viewBox="0 0 130 130" width="130" height="130" fill="none" stroke="currentColor"><clipPath id="cp"><circle cx="65" cy="65" r="50"/></clipPath><circle cx="65" cy="65" r="60" stroke-width="1" opacity=".5"/><circle cx="65" cy="65" r="63" stroke-width="3" stroke-dasharray="2 14" opacity=".6"/><g id="fp" clip-path="url(#cp)" stroke-width="1.7" stroke-linecap="round"></g><g clip-path="url(#cp)"><rect class="sc" x="10" y="14" width="110" height="3" fill="currentColor" stroke="none" opacity=".8"/></g></svg></div><div id="bm" class="h" style="font-size:26px;letter-spacing:6px">BIOMETRIC SCANNING...</div><div id="cd" style="font-size:40px;height:48px"></div><div id="ver" class="h" style="font-size:24px;color:var(--b);letter-spacing:5px">IDENTITY VERIFIED</div></div>
+<div class="s ar" id="s3"><div class="big h" id="g1">أهلاً بك مدير النظام</div><div class="h" id="g2" style="font-size:42px;color:#7fd3a4">تم التعرف على البصمة بنجاح</div><div class="big h" id="g3" style="color:var(--b);text-shadow:0 0 22px var(--b)">دراك</div></div>
+<div class="s" id="s4"><div style="font-size:30px;letter-spacing:6px;color:var(--b)">SYSTEM INITIALIZATION</div><div style="display:flex;gap:60px;width:1700px"><div style="flex:1;padding-top:30px" id="stp"></div><div id="hx"></div></div><div id="ft" style="font-size:16px;color:#4d8a68"></div></div>
+<div class="s" id="s5"><div style="font-size:54px;letter-spacing:8px;text-shadow:0 0 20px var(--g)">CLASSIFIED DATABASE</div><div style="font-size:28px;color:var(--b);letter-spacing:6px">SUBJECT IDENTIFICATION</div><div class="ar" style="font-size:34px;color:#7fd3a4">يرجى إدخال رقم الملف المطلوب</div><input id="q" autocomplete="off" placeholder="FILE ID / NAME" style="letter-spacing:4px;font-size:36px"><div id="sr" style="height:180px;font-size:24px;line-height:1.7"></div></div>
+<div class="s" id="s6"><div style="font-size:26px;letter-spacing:6px;color:var(--b)">SUBJECT PROFILE</div><div class="card"><div><i>NAME</i><b>MUWAFAQ IBRAHIM</b></div><div class="ar" style="text-align:right"><i>الاسم</i><b>موفق إبراهيم</b></div><div><i>FILE ID</i><b>2750</b></div><div><i>STATUS</i><b style="color:var(--b)">FOUND</b></div><div><i>COUNTRY</i><b>IRAQ</b></div><div class="ar" style="text-align:right"><i>المحافظة / المنطقة</i><b>بغداد – الزعفرانية</b></div><div><i>INTERNAL REF</i><b>INT-SBJ-2750-IQ</b></div><div><i>CLASSIFICATION</i><b>RESTRICTED / LEVEL 4</b></div><div><i>RECORD CREATED</i><b>14 MAR 2024</b></div><div><i>LAST UPDATE</i><b id="lu"></b></div></div><button id="op" style="font-size:26px;padding:16px 44px;letter-spacing:5px;margin-top:10px">OPEN SUBJECT FILE</button></div>
+<div class="s" id="db"><div id="nv"></div><div id="pg"></div></div>
+<div id="md"><div class="card" id="mb"></div></div>
+<div id="hud"><span id="fic">FICTIONAL SIMULATION</span><span id="clk"></span><span id="ctl"><button id="sb">SOUND: OFF</button> <button id="fs">FULLSCREEN</button></span></div><div id="crt"></div></div>
 <script>
-/* =====================================================
-   ✏️ عدّل هنا فقط
-   ===================================================== */
-const TITLE   = "عيد ميلاد سعيد حبيبي";
-const CAPTION = "كل عام وانت بخير";
-const CAPTION2 = "خيمتنا .. الله يحفظك";
-
-// صورة الأب (الواضحة بالنص). اذا تركتها فارغة تطلع صورة تجريبية
-const DAD_PHOTO = "https://basepic.com/9b7esYfE/IMG-20261020-WA0003-1.jpg";
-
-// صور الأخوان والعائلة (للخلفية) — عدد مفتوح، طول أو مربعة عادي
-const FAMILY_PHOTOS = [
-  "https://basepic.com/w6LmMhvs/1796210273690.jpg",
-  "https://basepic.com/Tj4zWMCa/IMG-20261206-WA0010.jpg",
-  "https://basepic.com/PXnbw3dM/IMG-20261206-WA0012.jpg",
-  "https://basepic.com/RvLPshmt/IMG-20261206-WA0004.jpg",
-  "https://basepic.com/AJrmztfG/IMG-20261206-WA0008.jpg",
-  "https://basepic.com/ABUCJiGT/IMG-20261206-WA0007.jpg",
-  "https://basepic.com/DD4sGD9s/IMG-20261206-WA0005.jpg",
-  "https://basepic.com/xuM8YZPh/IMG-20261206-WA0006.jpg",
-];
-
-// صور مميزة: تطلع بعمودين مختلفين (حضور أكبر) بدون ما تكبر أو تغطي على غيرها
-const FEATURED_PHOTOS = [
-  "https://basepic.com/Tj4zWMCa/IMG-20261206-WA0010.jpg",
-];
-
-// الصوت: يتكرر باستمرار بدون أي أيقونة
-const MUSIC = "https://basepic.com/Vs3gX8Gm/lv_7449003312621358389_20261206004051.mp3";
-
-const SPEED = 1.4;  // سرعة حركة الخلفية (1 = عادي، 0.5 = أبطأ، 2 = أسرع)
-/* ===================================================== */
-
-document.getElementById("title").textContent = TITLE;
-document.getElementById("cap").textContent = CAPTION;
-document.getElementById("cap2").textContent = CAPTION2;
-
-/* ---------- صور تجريبية بأحجام مختلفة (طول / مربعة) ---------- */
-const RATIOS = [[3,4],[1,1],[2,3],[4,5],[1,1],[3,4],[2,3],[1,1],[4,5],[3,4],[1,1],[2,3],[4,5],[1,1],[3,4],[2,3],[1,1],[4,5]];
-function placeholder(i, w, h){
-  const hue = [350,25,200,160,280,45,10,215,320,100,185,260][i % 12];
-  if(!w){ w = 3; h = 4; }
-  const W = 600, H = Math.round(600 * h / w);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="hsl(${hue},38%,42%)"/><stop offset="1" stop-color="hsl(${hue},42%,20%)"/></linearGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#g)"/>
-  <circle cx="${W/2}" cy="${H*0.38}" r="${W*0.14}" fill="rgba(255,240,200,.4)"/>
-  <path d="M${W*0.14} ${H} Q${W/2} ${H*0.52} ${W*0.86} ${H} Z" fill="rgba(255,240,200,.4)"/></svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
-/* ---------- صورة الأب ---------- */
-const dadImg = document.getElementById("dadImg");
-dadImg.referrerPolicy = "no-referrer";
-dadImg.onerror = () => { dadImg.onerror = null; dadImg.src = placeholder(0, 4, 5); };
-dadImg.src = DAD_PHOTO || placeholder(0, 4, 5);
-
-/* ---------- الخلفية ---------- */
-const pool = FAMILY_PHOTOS.length
-  ? FAMILY_PHOTOS.slice()
-  : RATIOS.map((r, i) => placeholder(i + 1, r[0], r[1]));
-
-function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-
-function mkImg(url, waits, idx){
-  const img = document.createElement("img");
-  img.alt = ""; img.draggable = false; img.decoding = "async"; img.referrerPolicy = "no-referrer";
-  waits.push(new Promise(res => {
-    const done = () => {
-      if(img.naturalWidth) img.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
-      res();
-    };
-    img.onload = done;
-    img.onerror = () => { img.onerror = null; img.onload = done; img.src = placeholder(idx + 3, 3, 4); };
-    setTimeout(res, 8000);
-  }));
-  img.src = url;
-  return img;
-}
-
-async function buildBackground(){
-  const bg = document.getElementById("bg");
-  // عدد الأعمدة حسب حجم الشاشة (على تلفزيون 16:9 يطلع تقريبا 6)
-  let ncols = Math.round(innerWidth / (innerHeight * 0.30));
-  ncols = Math.max(2, Math.min(8, ncols));
-  ncols = Math.max(1, Math.min(ncols, Math.max(3, Math.ceil(pool.length / 2)), pool.length));
-
-  const lists = Array.from({length: ncols}, () => []);
-  pool.slice().forEach((u, i) => lists[i % ncols].push(u)); // الترتيب ثابت حسب القائمة
-  // الصور المميزة: نسخة إضافية بعمود بعيد عن الأصلي
-  if(ncols > 1) FEATURED_PHOTOS.forEach(u => {
-    const at = lists.findIndex(l => l.includes(u));
-    if(at < 0) return;
-    const other = (at + Math.ceil(ncols / 2)) % ncols;
-    lists[other].splice(Math.floor(lists[other].length / 2), 0, u);
-  });
-
-  const waits = [], cols = [];
-  lists.forEach((list, c) => {
-    const col = document.createElement("div"); col.className = "col";
-    const track = document.createElement("div"); track.className = "track";
-    const half = document.createElement("div"); half.className = "half";
-    list.forEach((u, k) => half.appendChild(mkImg(u, waits, c * 7 + k)));
-    track.appendChild(half); col.appendChild(track); bg.appendChild(col);
-    cols.push({track, half, c});
-  });
-  await Promise.all(waits);
-
-  cols.forEach(({track, half, c}) => {
-    // نكرر الصور اذا العمود أقصر من الشاشة
-    const items = Array.from(half.children);
-    let guard = 0;
-    while(half.offsetHeight < innerHeight * 1.4 && half.offsetHeight > 0 && guard++ < 30){
-      items.forEach(it => half.appendChild(it.cloneNode()));
-    }
-    const dist = half.offsetHeight;
-    track.appendChild(half.cloneNode(true)); // نسخة ثانية للحركة المتصلة
-    const speed = Math.max(14, innerHeight * 0.026) * SPEED * (0.85 + (c % 3) * 0.15); // px/s
-    const up = c % 2 === 0;
-    track.animate(
-      [{transform: up ? "translateY(0)" : `translateY(-${dist}px)`},
-       {transform: up ? `translateY(-${dist}px)` : "translateY(0)"}],
-      {duration: dist / speed * 1000, iterations: Infinity, easing: "linear", iterationStart: Math.random()}
-    );
-  });
-  bg.classList.add("ready");
-}
-buildBackground();
-addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(() => location.reload(), 600); });
-
-/* ---------- غبار ذهبي ناعم ---------- */
-const cv = document.getElementById("dust"), cx = cv.getContext("2d");
-function resize(){ cv.width = innerWidth; cv.height = innerHeight; }
-addEventListener("resize", resize); resize();
-const dust = Array.from({length: 60}, () => ({
-  x: Math.random()*cv.width, y: Math.random()*cv.height,
-  r: .7+Math.random()*2, vy: -(.2+Math.random()*.5), vx: -.15+Math.random()*.3,
-  t: Math.random()*6, s: .01+Math.random()*.03
-}));
-(function loop(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  for(const p of dust){
-    p.y += p.vy; p.x += p.vx; p.t += p.s;
-    if(p.y < -10){ p.y = cv.height + 10; p.x = Math.random()*cv.width; }
-    cx.globalAlpha = .2 + .6*Math.abs(Math.sin(p.t));
-    cx.fillStyle = "#f7e7a1";
-    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill();
-  }
-  requestAnimationFrame(loop);
-})();
-
-addEventListener("keydown", e => {
-  if(e.key.toLowerCase() === "f"){
-    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  }
-});
-/* ---------- الصوت: تكرار مستمر بدون أي أيقونة ---------- */
-const music = document.getElementById("music");
-music.src = MUSIC; music.loop = true; music.volume = 1;
-function startMusic(){
-  const p = music.play();
-  if(p && p.catch) p.catch(() => {});
-}
-startMusic(); // المتصفح أحيانا يسمح مباشرة
-const gestures = ["pointerdown","click","keydown","touchstart"];
-function onGesture(){
-  if(music.paused) startMusic();
-  setTimeout(() => { if(!music.paused) gestures.forEach(e => removeEventListener(e, onGesture)); }, 300);
-}
-gestures.forEach(e => addEventListener(e, onGesture, {passive:true}));
-music.addEventListener("ended", startMusic);
-music.addEventListener("pause", () => { if(!document.hidden) setTimeout(() => { if(music.paused) startMusic(); }, 400); });
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),sl=ms=>new Promise(r=>setTimeout(r,ms));let snd=0,AC,cur;
+function bp(f=880,d=.08){if(!snd)return;AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+function fit(){$('#st').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}addEventListener('resize',fit);fit();
+$('#sb').onclick=()=>{snd=!snd;$('#sb').textContent='SOUND: '+(snd?'ON':'OFF');bp(660)};
+const fsf=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();$('#fs').onclick=fsf;addEventListener('keydown',e=>{if(e.key=='f'&&e.target.tagName!='INPUT')fsf()});
+setInterval(()=>{const d=new Date();$('#clk').textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()+'  '+d.toTimeString().slice(0,8)},500);
+async function go(id){if(cur){cur.classList.remove('v');await sl(900);cur.classList.remove('on')}cur=$('#'+id);cur.classList.add('on');cur.offsetWidth;cur.classList.add('v')}
+const rv=async(id,ms=0)=>{$(id).classList.add('v');bp(520+Math.random()*300);await sl(ms)};
+let fh='';for(let i=1;i<=10;i++)fh+=`<ellipse class="fl" cx="65" cy="${70+i%2*2}" rx="${i*4.4}" ry="${i*5.1}" stroke-dasharray="${30+i*8} ${5+i%3*4}" transform="rotate(${i*17} 65 66)"/>`;$('#fp').innerHTML=fh;
+// ---- data
+let s=2750;const r=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[r()*a.length|0];
+const N=[['SALEEM AHMED','سليم أحمد'],['HASSAN KARIM','حسن كريم'],['ALI NASSER','علي ناصر'],['OMAR FADHIL','عمر فاضل'],['YOUSIF HADI','يوسف هادي'],['KAREEM JASSIM','كريم جاسم'],['AHMED RAAD','أحمد رعد'],['MUSTAFA ZAID','مصطفى زيد'],['HAIDER SALAH','حيدر صلاح'],['RAYAN TAHA','ريان طه'],['ZAID MAHDI','زيد مهدي'],['FIRAS JAWAD','فراس جواد'],['NABEEL SAMI','نبيل سامي'],['LAITH ANWAR','ليث أنور']];
+const P=[['BAGHDAD','بغداد',[['KARRADA','الكرادة'],['MANSOUR','المنصور'],['ADHAMIYA','الأعظمية'],['ZAFARANIYA','الزعفرانية']],44.4,33.3],['BASRA','البصرة',[['ASHAR','العشار'],['ZUBAIR','الزبير']],47.8,30.5],['NINEVEH','نينوى',[['MOSUL','الموصل']],43.1,36.3],['ERBIL','أربيل',[['ANKAWA','عينكاوة']],44,36.2],['NAJAF','النجف',[['KUFA','الكوفة']],44.3,32],['KARBALA','كربلاء',[['CENTER','المركز']],44,32.6],['DIYALA','ديالى',[['BAQUBAH','بعقوبة']],45.1,33.7],['ANBAR','الأنبار',[['RAMADI','الرمادي']],43.3,33.4],['SULAIMANIYAH','السليمانية',[['CENTER','المركز']],45.4,35.6],['DHI QAR','ذي قار',[['NASIRIYAH','الناصرية']],46.3,31],['KIRKUK','كركوك',[['CENTER','المركز']],44.4,35.5]];
+const T=[['TRANSFER','تحويل',-1,'Funds transfer to intermediary','تحويل أموال إلى وسيط'],['RECEIPT','استلام',1,'Cash received from contact','استلام مبلغ نقدي من جهة اتصال'],['CASH DELIVERY','تسليم يدوي',-1,'Hand-to-hand cash delivery','تسليم نقدي يداً بيد'],['PURCHASE','شراء',-1,'Goods purchased, cash settled','شراء بضاعة نقداً'],['SALE','بيع',1,'Goods sold, cash received','بيع بضاعة واستلام المبلغ'],['EXPENSE','مصروفات',-1,'Operating expense','مصروفات تشغيلية']];
+const now=new Date(),mid=new Date(now);mid.setHours(0,0,0,0);const X=[];
+for(let i=0;i<45;i++){const d=i%3,t=pick(T),p=pick(P),a=pick(p[2]),st=d?mid-d*864e5:+mid;const ts=d?st+(6+r()*17)*36e5:st+r()*(now-st);
+X.push({id:'TX-'+(48100+i),ts:new Date(ts),d,n:pick(N),t,amt:t[0]=='EXPENSE'?(1+r()*8|0)*125e3:(1+r()*35|0)*25e4,p,a,st:r()<.7?'COMPLETED':r()<.5?'PENDING':'SETTLED'})}
+X.sort((a,b)=>b.ts-a.ts);
+const BAL=202e6,sm=(a,f)=>a.reduce((x,y)=>x+f(y),0),fm=x=>x>=1e5?(x/1e6).toFixed(1)+'M':x,f=n=>Math.round(n).toLocaleString('en-US')+' IQD',df=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase(),tf=d=>d.toTimeString().slice(0,5);
+const ty=n=>X.filter(x=>x.t[0]==n),tot=a=>sm(a,x=>x.amt),live=X.filter(x=>x.st!='PENDING'),inf=tot(live.filter(x=>x.t[2]>0)),out=tot(live.filter(x=>x.t[2]<0));
+const dn=d=>df(new Date(mid-d*864e5));
+// ---- charts
+const COL=['#39ff88','#2fa8ff','#b6ff3a','#1fd1c4','#7a8cff','#8fe0b0'];
+const bars=(v,l,c='#39ff88',W=700,H=250)=>{const m=Math.max(...v,1),w=W/v.length;return`<svg viewBox="0 0 ${W} ${H}">`+v.map((x,i)=>{const h=x/m*(H-70);return`<rect x="${i*w+w*.15}" y="${H-28-h}" width="${w*.7}" height="${h}" fill="${c}" opacity=".8"/><text x="${i*w+w/2}" y="${H-9}" text-anchor="middle">${l[i]}</text><text class="vl" x="${i*w+w/2}" y="${H-32-h}" text-anchor="middle">${fm(x)}</text>`}).join('')+'</svg>'};
+const bars2=(a,b,l,W=700,H=250)=>{const m=Math.max(...a,...b,1),w=W/a.length;return`<svg viewBox="0 0 ${W} ${H}">`+a.map((x,i)=>{const h1=x/m*(H-70),h2=b[i]/m*(H-70);return`<rect x="${i*w+w*.1}" y="${H-28-h1}" width="${w*.38}" height="${h1}" fill="#39ff88" opacity=".85"/><rect x="${i*w+w*.52}" y="${H-28-h2}" width="${w*.38}" height="${h2}" fill="#2fa8ff" opacity=".85"/><text x="${i*w+w/2}" y="${H-9}" text-anchor="middle">${l[i]}</text><text class="vl" x="${i*w+w*.3}" y="${H-32-h1}" text-anchor="middle">${fm(x)}</text><text class="vl" x="${i*w+w*.7}" y="${H-32-h2}" text-anchor="middle">${fm(b[i])}</text>`}).join('')+'</svg>'};
+const line=(v,l,c='#39ff88',W=1000,H=250)=>{const mx=Math.max(...v),mn=Math.min(...v),q=i=>[40+i*(W-60)/(v.length-1||1),H-30-(v[i]-mn)/((mx-mn)||1)*(H-70)],pt=v.map((_,i)=>q(i).join(','));return`<svg viewBox="0 0 ${W} ${H}"><polygon points="40,${H-30} ${pt.join(' ')} ${q(v.length-1)[0]},${H-30}" fill="${c}" opacity=".12"/><polyline points="${pt.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5"/><text x="2" y="${H-30}">${fm(mn)}</text><text x="2" y="30">${fm(mx)}</text>`+l.map((x,i)=>i%Math.ceil(l.length/10)?'':`<text x="${q(i)[0]}" y="${H-8}" text-anchor="middle">${x}</text>`).join('')+'</svg>'};
+const ring=(v,l)=>{const t=sm(v,x=>x)||1;let o=0;return`<div style="display:flex;align-items:center;gap:26px"><svg viewBox="0 0 200 200" width="230" style="transform:rotate(-90deg)">`+v.map((x,i)=>{const a=x/t*502.6,e=`<circle cx="100" cy="100" r="80" fill="none" stroke="${COL[i%6]}" stroke-width="32" stroke-dasharray="${a} 502.6" stroke-dashoffset="${-o}"/>`;o+=a;return e}).join('')+`</svg><div style="font-size:16px;line-height:1.8">`+l.map((x,i)=>`<div><span style="color:${COL[i%6]}">■</span> ${x} <small>${fm(v[i])}</small></div>`).join('')+'</div></div>'};
+const K=(l,v,c)=>`<div class="k"><i>${l}</i><b style="${c?'color:'+c:''}">${v}</b></div>`,PN=(h,b,st='')=>`<div class="pn" style="${st}"><h3>${h}</h3>${b}</div>`,G=(n,a)=>`<div class="g" style="grid-template-columns:repeat(${n},1fr)">${a.join('')}</div>`;
+const nm=x=>x.n[0]+'<br><small class="ar">'+x.n[1]+'</small>',tp=x=>x.t[0]+'<br><small class="ar">'+x.t[1]+'</small>',lc=x=>x.p[0]+' – '+x.a[0]+'<br><small class="ar">'+x.p[1]+' – '+x.a[1]+'</small>';
+const rows=a=>a.map(x=>`<tr class="c" onclick="det('${x.id}')"><td>${x.id}</td><td>${df(x.ts)}<br><small>${tf(x.ts)}</small></td><td>${nm(x)}</td><td>${tp(x)}</td><td>${f(x.amt)}</td><td>${lc(x)}</td><td style="color:${x.st=='PENDING'?'#2fa8ff':'#39ff88'}">${x.st}</td><td>${x.t[3]}<br><small class="ar">${x.t[4]}</small></td></tr>`).join('');
+const TH='<tr><th>ID</th><th>DATE / TIME</th><th>PERSON</th><th>TYPE</th><th>AMOUNT</th><th>LOCATION</th><th>STATUS</th><th>DESCRIPTION</th></tr>';
+function det(id){const x=X.find(y=>y.id==id);$('#mb').innerHTML=`<div><i>TRANSACTION TYPE</i><b>${x.t[0]}</b></div><div class="ar" style="text-align:right"><i>نوع العملية</i><b>${x.t[1]}</b></div><div><i>PERSON</i><b>${x.n[0]}</b></div><div class="ar" style="text-align:right"><i>الشخص</i><b>${x.n[1]}</b></div><div><i>AMOUNT</i><b>${f(x.amt)}</b></div><div class="ar" style="text-align:right"><i>الموقع</i><b>${x.p[1]} – ${x.a[1]}</b></div><div><i>STATUS</i><b>${x.st}</b></div><div><i>${x.id}</i><b>${df(x.ts)} ${tf(x.ts)}</b></div><button style="grid-column:1/3" onclick="$('#md').classList.remove('on')">CLOSE</button>`;$('#md').classList.add('on')}
+const dayK=d=>{const a=X.filter(x=>x.d==d);return G(4,[K('OPERATIONS',a.length),K('RECEIVED',f(tot(a.filter(x=>x.t[2]>0)))),K('PAID OUT',f(tot(a.filter(x=>x.t[2]<0))),'#2fa8ff'),K('PENDING',a.filter(x=>x.st=='PENDING').length)])};
+const hrs=a=>[0,4,8,12,16,20].map(h=>a.filter(x=>x.ts.getHours()>=h&&x.ts.getHours()<h+4).length);const HL=['00-04','04-08','08-12','12-16','16-20','20-24'];
+const prov=P.map(p=>{const a=X.filter(x=>x.p==p);return{p,c:a.length,t:tot(a),i:tot(a.filter(x=>x.t[2]>0)),o:tot(a.filter(x=>x.t[2]<0))}}).filter(x=>x.c);
+const TN=T.map(t=>t[0]);const TC=TN.map(n=>ty(n).length),TS=TN.map(n=>tot(ty(n)));
+const asc=[...live].reverse();let run=BAL-(inf-out);const RB=asc.map(x=>run+=x.t[2]*x.amt);
+const WB=[['VENUE HALL','قاعة الحفل',9e6,'CONFIRMED'],['CATERING','الضيافة',8.5e6,'DEPOSIT PAID'],['ATTIRE','الأزياء',4e6,'IN PROGRESS'],['DECOR','الديكور',3e6,'PENDING'],['PHOTOGRAPHY','التصوير',2.5e6,'PENDING'],['TRANSPORT','النقل',1.2e6,'PLANNED'],['MISC','متفرقات',1.5e6,'PLANNED'],['CONTINGENCY','احتياطي',1.3e6,'RESERVED']];
+let mt;
+const PG=[
+['MAIN DASHBOARD',()=>G(4,[K('CURRENT BALANCE',f(BAL)),K('TOTAL OPERATIONS',X.length),K('INFLOW',f(inf)),K('OUTFLOW',f(out),'#2fa8ff')])+'<div class="g" style="grid-template-columns:1fr 1fr;margin-top:18px">'+PN('TRANSACTION DISTRIBUTION',ring(TC,TN))+PN('OPERATIONS PER DAY',bars([2,1,0].map(d=>X.filter(x=>x.d==d).length),[2,1,0].map(dn)))+'</div>'+PN('LIVE ACTIVITY',`<table>${X.slice(0,5).map(x=>`<tr><td>${tf(x.ts)}</td><td>${x.id}</td><td>${x.t[0]}</td><td>${f(x.amt)}</td><td>${x.p[0]}</td><td>${x.st}</td></tr>`).join('')}</table>`)],
+['SUBJECT PROFILE',()=>PN('MUWAFAQ IBRAHIM / موفق إبراهيم',`<table>${[['FILE ID','2750'],['INTERNAL REF','INT-SBJ-2750-IQ'],['CLASSIFICATION','RESTRICTED / LEVEL 4'],['COUNTRY','IRAQ'],['PROVINCE / AREA','BAGHDAD – ZAFARANIYA · بغداد – الزعفرانية'],['STATUS','FOUND · ACTIVE MONITORING'],['RECORD CREATED','14 MAR 2024'],['ASSOCIATED ALIAS','"THE ACCOUNTANT" · المحاسب'],['LINKED FILES','FINANCIAL INTELLIGENCE · PRIVATE PROJECTS']].map(a=>`<tr><td style="color:#4d8a68;width:380px">${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table>`)],
+['FINANCIAL INTELLIGENCE',()=>PN('FILE: MOHAMMED JUBAIR','<div style="font-size:18px;color:#4d8a68">CURRENT BALANCE</div><div style="font-size:64px;text-shadow:0 0 18px #39ff88">202,000,000 IQD</div>')+G(4,[K('TOTAL RECEIVED',f(tot(ty('RECEIPT')))),K('TOTAL DELIVERED',f(tot(ty('CASH DELIVERY'))),'#2fa8ff'),K('PURCHASES',f(tot(ty('PURCHASE')))),K('SALES',f(tot(ty('SALE')))),K('EXPENSES',f(tot(ty('EXPENSE'))),'#2fa8ff'),K('SETTLEMENTS',f(tot(X.filter(x=>x.st=='SETTLED')))),K('PENDING OPS',X.filter(x=>x.st=='PENDING').length),K('COMPLETED OPS',X.filter(x=>x.st=='COMPLETED').length)])+PN('FINANCIAL FLOW CHART — RUNNING BALANCE',line(RB,asc.map(x=>df(x.ts).slice(0,6))),'margin-top:18px')],
+['FINANCIAL ANALYTICS',()=>'<div class="g" style="grid-template-columns:1fr 1fr">'+PN('INCOME VS EXPENSES (GREEN / BLUE)',bars2([2,1,0].map(d=>tot(live.filter(x=>x.d==d&&x.t[2]>0))),[2,1,0].map(d=>tot(live.filter(x=>x.d==d&&x.t[2]<0))),[2,1,0].map(dn)))+PN('TOTAL BY TYPE',bars(TS,TN.map(x=>x.slice(0,6)),'#2fa8ff'))+PN('REGIONAL ACTIVITY',bars(prov.map(x=>x.c),prov.map(x=>x.p[0].slice(0,4))))+PN('TYPE SHARE',ring(TS,TN))+'</div>'],
+['TRANSACTION ARCHIVE',()=>PN(X.length+' RECORDS — CLICK ROW FOR DETAIL',`<div style="margin-bottom:10px">${['ALL',...TN].map(n=>`<button onclick="ft('${n}')">${n}</button> `).join('')}</div><div style="max-height:700px;overflow:auto"><table><thead>${TH}</thead><tbody id="tb">${rows(X)}</tbody></table></div>`)],
+['CASH MOVEMENTS',()=>'<div class="g" style="grid-template-columns:1fr 1fr">'+PN('OPERATIONS BY TYPE',bars(TC,TN.map(x=>x.slice(0,6))))+PN('ACTIVITY BY TIME OF DAY',bars(hrs(X),HL,'#2fa8ff'))+'</div>'+PN('CASH MOVEMENT ANALYSIS',line(asc.map(x=>x.t[2]*x.amt),asc.map(x=>tf(x.ts)),'#2fa8ff'))],
+['LOCATION ANALYSIS',()=>{const pt=[[39.2,32.2],[38.8,33.4],[42.4,37.1],[44.8,37.2],[45.4,35.9],[46.1,35.1],[45.6,34],[47.8,32],[48.6,30],[47.7,29],[46.5,29.1],[44.7,29.2],[41.2,31.4]].map(a=>((a[0]-38.5)*58)+','+((38-a[1])*58)).join(' ');const mx=Math.max(...prov.map(x=>x.c));return'<div class="g" style="grid-template-columns:640px 1fr">'+PN('IRAQ — OPERATION MAP',`<svg viewBox="0 0 640 520"><polygon points="${pt}" fill="#0a2216" stroke="#39ff88" stroke-width="1.5"/>`+prov.map(x=>`<circle cx="${(x.p[3]-38.5)*58}" cy="${(38-x.p[4])*58}" r="${6+x.c/mx*14}" fill="#2fa8ff" opacity=".6"/><text x="${(x.p[3]-38.5)*58+10}" y="${(38-x.p[4])*58-8}">${x.p[0]} ${x.c}</text>`).join('')+'</svg>')+'<div>'+PN('OPERATIONS & TOTALS BY PROVINCE',`<table><tr><th>PROVINCE</th><th>OPS</th><th>TOTAL</th><th>RECEIVED</th><th>DELIVERED</th></tr>${prov.map(x=>`<tr><td>${x.p[0]}<br><small class="ar">${x.p[1]}</small></td><td>${x.c}</td><td>${f(x.t)}</td><td>${f(x.i)}</td><td>${f(x.o)}</td></tr>`).join('')}</table>`)+PN('PROVINCE COMPARISON — TOTAL AMOUNT',bars(prov.map(x=>x.t),prov.map(x=>x.p[0].slice(0,4)),'#2fa8ff',900,230))+'</div></div>'}],
+['DAILY REPORTS',()=>PN('LAST THREE DAYS',`<div>${[2,1,0].map(d=>`<button onclick="day(${d})">${dn(d)}</button> `).join('')}</div><div id="dy" style="margin-top:14px"></div>`)],
+['PRIVATE PROJECTS',()=>PN('WEDDING PLAN — MOHAMMED & HASSAN',`<div style="font-size:18px;color:#4d8a68">EXPECTED DATE: MAY 2027 · ALLOCATED BUDGET</div><div style="font-size:46px">31,000,000 IQD</div>`)+'<div class="g" style="grid-template-columns:1fr 1fr">'+PN('BUDGET & BOOKINGS',`<table>${WB.map(w=>`<tr><td>${w[0]}<br><small class="ar">${w[1]}</small></td><td>${f(w[2])}</td><td>${w[3]}</td></tr>`).join('')}</table>`)+PN('BUDGET SHARE',ring(WB.map(w=>w[2]),WB.map(w=>w[0])))+'</div>'+PN('TIMELINE',[['DEC 2026','Hall booking & deposit · حجز القاعة'],['JAN 2027','Catering contract · عقد الضيافة'],['FEB 2027','Photographer confirmation · تأكيد المصور'],['MAR 2027','Attire fittings · تجهيز الأزياء'],['APR 2027','Invitations & decor · الدعوات والديكور'],['MAY 2027','EVENT DATE · موعد الحفل']].map(a=>`<div class="tl"><b>${a[0]}</b> — ${a[1]}</div>`).join(''))],
+['CLASSIFIED NOTES',()=>[['NOTE 01','Cash handovers cluster in Baghdad on weekdays; routes avoid fixed schedules.','التسليمات النقدية تتركز في بغداد خلال أيام الأسبوع.'],['NOTE 02','Three recurring contacts appear across Basra and Dhi Qar.','ثلاث جهات اتصال متكررة بين البصرة وذي قار.'],['NOTE 03','Pending operations are held until in-person confirmation.','العمليات المعلقة بانتظار التأكيد المباشر.'],['NOTE 04','Private project spending is separated from daily cash flow.','مصاريف المشروع الخاص منفصلة عن التدفق اليومي.'],['NOTE 05','Subject keeps no formal accounts; all movement is cash.','لا حسابات رسمية للشخص؛ كل الحركة نقدية.']].map(n=>PN(n[0]+' · CONFIDENTIAL',`<div>${n[1]}</div><div class="ar" style="color:#7fd3a4;margin-top:6px">${n[2]}</div>`)).join('')],
+['ACTIVITY TIMELINE',()=>PN('LATEST EVENTS',X.slice(0,16).map(x=>`<div class="tl"><b>${df(x.ts).slice(0,6)} ${tf(x.ts)}</b> — ${x.t[0]} · ${f(x.amt)} · ${x.n[0]} · ${x.p[0]}/${x.a[0]} <small>${x.st}</small></div>`).join(''))],
+['SYSTEM MONITOR',()=>PN('SYSTEM ACTIVITY INDICATORS',['CPU LOAD','MEMORY','NETWORK I/O','ENCRYPTION ENGINE','ARCHIVE SYNC'].map((n,i)=>`<div>${n} <span id="m${i}"></span></div><div class="mb"><u id="mu${i}" style="width:50%"></u></div>`).join(''))+PN('SERVICE STATUS',`<table>${['DATABASE NODE 01','DATABASE NODE 02','INTELLIGENCE ENGINE','SECURE GATEWAY','BIOMETRIC SERVICE'].map(x=>`<tr><td>${x}</td><td style="color:#39ff88">ONLINE</td></tr>`).join('')}</table>`)]];
+function ft(n){$('#tb').innerHTML=rows(n=='ALL'?X:ty(n))}
+function day(d){const a=X.filter(x=>x.d==d);$('#dy').innerHTML=dayK(d)+'<div class="g" style="grid-template-columns:1fr 1fr;margin-top:16px">'+PN('ACTIVITY BY TIME',bars(hrs(a),HL))+PN('TYPE SPLIT',ring(TN.map(n=>a.filter(x=>x.t[0]==n).length),TN))+'</div><table>'+TH+rows(a)+'</table>'}
+function pg(i){clearInterval(mt);[...$('#nv').children].forEach((e,j)=>e.classList.toggle('a',i==j));const p=$('#pg');p.style.animation='none';p.offsetWidth;p.style.animation='';p.innerHTML='<h1>'+PG[i][0]+'</h1>'+PG[i][1]();p.scrollTop=0;bp(700,.04);if(i==7)day(0);if(i==11)mt=setInterval(()=>{for(let k=0;k<5;k++){const v=30+Math.random()*60|0;$('#mu'+k).style.width=v+'%';$('#m'+k).textContent=v+'%'}},800)}
+$('#nv').innerHTML=PG.map((p,i)=>`<div onclick="pg(${i})">${p[0]}</div>`).join('');
+// ---- flow
+$('#lu').textContent=df(now);
+(async()=>{await sl(2000);await go('s1');$('#hud').style.opacity=1;await rv('#t1',1800);await rv('#t2',1500);await rv('#code');$('#code').focus();
+ $('#code').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');
+ $('#code').onkeydown=e=>{if(e.key!='Enter')return;if(!e.target.value){bp(200,.2);return}e.target.onkeydown=null;bio()};document.onclick=()=>{if(cur&&cur.id=='s1')$('#code').focus()}})();
+async function bio(){bp(900);await go('s2');const w=$('#fpw');await sl(700);w.classList.add('bl');bp(600,.15);await sl(900);bp(600,.15);await sl(1000);await rv('#bm',500);w.style.setProperty('--c','#2fa8ff');
+ for(let i=3;i>0;i--){$('#cd').textContent=i;bp(440,.1);await sl(1000)}$('#cd').textContent='';w.classList.add('ok');bp(1200,.3);await rv('#ver',2000);await go('s3');await rv('#g1',1800);await rv('#g2',1800);await rv('#g3',2600);init()}
+async function init(){await go('s4');const L=['SYSTEM INITIALIZATION','DATABASE CONNECTION','ENCRYPTION VERIFICATION','ARCHIVE SYNCHRONIZATION','INTELLIGENCE ENGINE','DATA PROCESSING','SYSTEM READY'];
+ $('#stp').innerHTML=L.map((x,i)=>`<div class="row"><span>${x}</span><em><u id="u${i}"></u></em><b id="p${i}">0%</b></div>`).join('');
+ const hx=setInterval(()=>{$('#hx').textContent=Array.from({length:22},()=>Array.from({length:9},()=>(Math.random()*65535|0).toString(16).padStart(4,'0')).join(' ')).join('\n');$('#ft').textContent='NODE '+(Math.random()*9e5|0)+' | PACKETS '+(Math.random()*9e9|0)+' | LATENCY '+(Math.random()*20|0)+'ms'},90);
+ for(let i=0;i<7;i++){bp(500+i*70,.1);for(let p=0;p<=100;p+=5){$('#u'+i).style.width=p+'%';$('#p'+i).textContent=p+'%';await sl(i==6?25:48+Math.random()*30)}}
+ clearInterval(hx);bp(1000,.3);await sl(900);await go('s5');$('#q').focus()}
+$('#q').onkeydown=async e=>{if(e.key!='Enter')return;const v=e.target.value.trim().toLowerCase(),sr=$('#sr');
+ if(!['2750','muwafaq','muwafaq ibrahim','موفق','موفق إبراهيم'].includes(v)){sr.innerHTML='<span style="color:#2fa8ff">NO MATCH FOUND</span><br><span class="ar">لا يوجد ملف مطابق، حاول مرة أخرى</span>';bp(200,.25);return}
+ e.target.onkeydown=null;e.target.blur();for(const t of['SEARCHING ARCHIVE','SCANNING DATABASE','ANALYZING RECORDS','MATCHING SUBJECT','RETRIEVING PROFILE']){sr.innerHTML=t+' ...';bp(700,.08);await sl(1100)}
+ sr.innerHTML='<span class="ar" style="font-size:36px;color:var(--b)">تم العثور على الملف بنجاح</span>';bp(1200,.3);await sl(1800);await go('s6')};
+$('#op').onclick=async()=>{bp(900);await go('db');pg(0)};
+</script></body></html>
